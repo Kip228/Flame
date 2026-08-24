@@ -1,0 +1,6 @@
+name: Flame
+version: '1.0.0'
+main: ru.kip.flame.Flame
+api-version: '26.1.2'
+description: f
+author: Kip
