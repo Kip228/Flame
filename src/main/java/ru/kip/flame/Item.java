@@ -58,30 +58,4 @@ public abstract class Item {
 
         return itemStack;
     }
-
-    public Recipe createRecipe(RecipeType recipeType, ItemStack itemStack, Material material) {
-
-        ShapedRecipe recipe = new ShapedRecipe(
-                new NamespacedKey(Flame.getInstance(), getId()),
-                createItemStack()
-        );
-
-        if (recipeType == RecipeType.ROUND) {
-
-            recipe.shape(
-                    "BBB",
-                    "BAB",
-                    "BBB"
-            );
-
-            recipe.setIngredient('A', itemStack);
-            recipe.setIngredient('B', material);
-        }
-
-        return recipe;
-    }
-
-    public Recipe createRecipe(RecipeType recipeType, Material material) {
-        return  createRecipe(recipeType, new ItemStack(getMaterial()), material);
-    }
 }
