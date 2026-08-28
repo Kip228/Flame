@@ -1,5 +1,6 @@
 package ru.kip.flame;
 
+import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
@@ -13,11 +14,11 @@ import java.util.List;
 public abstract class Item {
 
     private final String id;
-    private final String name;
-    private final List<String> lore;
+    private final Component name;
+    private final List<Component> lore;
     private final Material material;
 
-    protected Item(String id, String name, List<String> lore, Material material) {
+    protected Item(String id, Component name, List<Component> lore, Material material) {
         this.id = id;
         this.name = name;
         this.lore = List.copyOf(lore);
@@ -28,11 +29,11 @@ public abstract class Item {
         return this.id;
     }
 
-    public String getName() {
+    public Component getName() {
         return this.name;
     }
 
-    public List<String> getLore() {
+    public List<Component> getLore() {
         return this.lore;
     }
 
@@ -44,8 +45,8 @@ public abstract class Item {
         ItemStack itemStack = new ItemStack(getMaterial());
         ItemMeta meta = itemStack.getItemMeta();
 
-        meta.setDisplayName(getName());
-        meta.setLore(getLore());
+        meta.displayName(getName());
+        meta.lore(getLore());
         meta.getPersistentDataContainer().set(
                 Keys.ID,
                 PersistentDataType.STRING,
@@ -68,13 +69,13 @@ public abstract class Item {
         if (recipeType == RecipeType.ROUND) {
 
             recipe.shape(
-                    "SSS",
-                    "SFS",
-                    "SSS"
+                    "BBB",
+                    "BAB",
+                    "BBB"
             );
 
-            recipe.setIngredient('F', itemStack);
-            recipe.setIngredient('S', material);
+            recipe.setIngredient('A', itemStack);
+            recipe.setIngredient('B', material);
         }
 
         return recipe;
