@@ -1,7 +1,7 @@
-package ru.kip.flame;
+package ru.kip.flame.components;
 
 import org.bukkit.inventory.Recipe;
 
-public interface CraftComponent {
+public interface SmithComponent {
     Recipe createRecipe();
 }
