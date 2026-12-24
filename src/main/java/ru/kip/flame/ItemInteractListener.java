@@ -10,6 +10,8 @@ import org.bukkit.inventory.ItemStack;
 import ru.kip.flame.components.LeftClickComponent;
 import ru.kip.flame.components.RightClickComponent;
 
+import java.util.UUID;
+
 public class ItemInteractListener implements org.bukkit.event.Listener {
 
     @EventHandler
@@ -28,10 +30,24 @@ public class ItemInteractListener implements org.bukkit.event.Listener {
         if (item == null)
             return;
 
+        UUID uuid = Util.getUUID(itemStack);
+
+        if (uuid == null) {
+            Util.giveUUID(itemStack);
+            uuid = Util.getUUID(itemStack);
+        }
+        if (uuid == null)
+            return;
+
+        if (Cooldown.isOnCooldown(uuid))
+            return;
+
         if (event.getAction() == Action.LEFT_CLICK_AIR ||
             event.getAction() == Action.LEFT_CLICK_BLOCK) {
             if (item instanceof LeftClickComponent component) {
                 player.swingMainHand();
+
+                Cooldown.setCooldown(uuid, component.get().time());
                 component.get().use(player);
             }
         }
@@ -46,6 +62,7 @@ public class ItemInteractListener implements org.bukkit.event.Listener {
                     player.swingOffHand();
                 }
 
+                Cooldown.setCooldown(uuid, component.get().time());
                 component.get().use(player);
             }
         }
@@ -66,10 +83,23 @@ public class ItemInteractListener implements org.bukkit.event.Listener {
         if (item == null)
             return;
 
+        UUID uuid = Util.getUUID(itemStack);
+
+        if (uuid == null) {
+            Util.giveUUID(itemStack);
+            uuid = Util.getUUID(itemStack);
+        }
+        if (uuid == null)
+            return;
+
+        if (Cooldown.isOnCooldown(uuid))
+            return;
+
         if (item instanceof LeftClickComponent component) {
 
             player.swingMainHand();
             component.get().use(player);
+            Cooldown.setCooldown(uuid, component.get().time());
         }
     }
 }

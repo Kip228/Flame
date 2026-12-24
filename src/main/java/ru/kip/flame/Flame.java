@@ -12,6 +12,8 @@ public final class Flame extends JavaPlugin{
     @Override
     public void onEnable() {
         instance = this;
+
+        getServer().getPluginManager().registerEvents(new ItemInteractListener(), this);
     }
 
     @Override
