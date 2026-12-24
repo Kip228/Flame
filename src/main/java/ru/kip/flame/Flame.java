@@ -2,6 +2,7 @@ package ru.kip.flame;
 
 import org.bukkit.plugin.java.JavaPlugin;
 import ru.kip.flame.listeners.ItemInteractListener;
+import ru.kip.flame.listeners.PassiveHolder;
 
 public final class Flame extends JavaPlugin{
     private static Flame instance;
@@ -15,6 +16,7 @@ public final class Flame extends JavaPlugin{
         instance = this;
 
         getServer().getPluginManager().registerEvents(new ItemInteractListener(), this);
+        PassiveHolder.runPassive();
     }
 
     @Override
