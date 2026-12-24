@@ -1,4 +1,4 @@
-package ru.kip.flame;
+package ru.kip.flame.util;
 
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;

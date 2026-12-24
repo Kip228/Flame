@@ -1,4 +1,4 @@
-package ru.kip.flame;
+package ru.kip.flame.recipe;
 
 public enum RecipeType {
     ROUND

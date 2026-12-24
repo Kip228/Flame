@@ -1,6 +1,7 @@
 package ru.kip.flame;
 
 import org.bukkit.plugin.java.JavaPlugin;
+import ru.kip.flame.listeners.ItemInteractListener;
 
 public final class Flame extends JavaPlugin{
     private static Flame instance;

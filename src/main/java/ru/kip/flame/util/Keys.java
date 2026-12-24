@@ -1,6 +1,7 @@
-package ru.kip.flame;
+package ru.kip.flame.util;
 
 import org.bukkit.NamespacedKey;
+import ru.kip.flame.Flame;
 
 public final class Keys {
 

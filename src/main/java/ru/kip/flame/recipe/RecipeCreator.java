@@ -1,7 +1,9 @@
-package ru.kip.flame;
+package ru.kip.flame.recipe;
 
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.*;
+import ru.kip.flame.Flame;
+import ru.kip.flame.Item;
 
 public class RecipeCreator {
     public static Recipe createCraftingRecipe(

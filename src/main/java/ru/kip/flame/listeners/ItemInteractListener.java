@@ -1,4 +1,4 @@
-package ru.kip.flame;
+package ru.kip.flame.listeners;
 
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -7,8 +7,12 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import ru.kip.flame.Cooldown;
+import ru.kip.flame.Item;
+import ru.kip.flame.Registry;
 import ru.kip.flame.components.LeftClickComponent;
 import ru.kip.flame.components.RightClickComponent;
+import ru.kip.flame.util.Util;
 
 import java.util.UUID;
 
