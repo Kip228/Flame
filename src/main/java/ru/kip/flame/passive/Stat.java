@@ -1,4 +1,4 @@
-package ru.kip.flame;
+package ru.kip.flame.passive;
 
 import org.bukkit.potion.PotionEffectType;
 

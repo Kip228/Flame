@@ -1,4 +1,4 @@
-package ru.kip.flame;
+package ru.kip.flame.ability;
 
 import java.util.HashMap;
 import java.util.Map;

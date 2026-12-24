@@ -1,4 +1,4 @@
-package ru.kip.flame;
+package ru.kip.flame.item;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;

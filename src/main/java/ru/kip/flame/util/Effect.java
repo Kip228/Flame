@@ -1,4 +1,4 @@
-package ru.kip.flame;
+package ru.kip.flame.util;
 
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
@@ -8,8 +8,8 @@ public class Effect {
     public static void giveEffect(Player player, PotionEffectType potionEffectType, int amplifier, int duration) {
         player.addPotionEffect(new PotionEffect(
                 potionEffectType,
-                amplifier,
                 duration,
+                amplifier,
                 true,
                 false
         ));

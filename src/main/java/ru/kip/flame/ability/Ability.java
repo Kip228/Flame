@@ -1,4 +1,4 @@
-package ru.kip.flame;
+package ru.kip.flame.ability;
 
 import org.bukkit.entity.Player;
 

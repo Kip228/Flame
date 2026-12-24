@@ -1,4 +1,4 @@
-package ru.kip.flame;
+package ru.kip.flame.passive;
 
 import java.util.EnumMap;
 

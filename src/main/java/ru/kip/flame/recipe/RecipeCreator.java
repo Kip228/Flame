@@ -3,7 +3,7 @@ package ru.kip.flame.recipe;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.*;
 import ru.kip.flame.Flame;
-import ru.kip.flame.Item;
+import ru.kip.flame.item.Item;
 
 public class RecipeCreator {
     public static Recipe createCraftingRecipe(

@@ -1,4 +1,4 @@
-package ru.kip.flame;
+package ru.kip.flame.passive;
 
 import org.bukkit.entity.Player;
 
@@ -17,7 +17,11 @@ public class StatsManager {
     }
 
     public static void clearStats(UUID uuid) {
-        stats.computeIfAbsent(uuid, k -> new EnumMap<>(Stat.class)).clear();
+        EnumMap<Stat, Integer> playerStats = stats.get(uuid);
+
+        if (playerStats != null) {
+            playerStats.clear();
+        }
     }
 
     public static EnumMap<Stat, Integer> getStats(UUID uuid) {
