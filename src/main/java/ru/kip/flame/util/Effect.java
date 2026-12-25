@@ -6,6 +6,12 @@ import org.bukkit.potion.PotionEffectType;
 
 public class Effect {
     public static void giveEffect(Player player, PotionEffectType potionEffectType, int amplifier, int duration) {
+
+        PotionEffect effect = player.getPotionEffect(potionEffectType);
+
+        if (effect != null && ((effect.getAmplifier() >= amplifier && effect.getDuration() > 2)))
+            return;
+
         player.addPotionEffect(new PotionEffect(
                 potionEffectType,
                 duration,
