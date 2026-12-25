@@ -52,7 +52,7 @@ public class ItemInteractListener implements org.bukkit.event.Listener {
             if (item instanceof LeftClickComponent component) {
                 player.swingMainHand();
 
-                Cooldown.setCooldown(uuid, component.getLeftAbility().time());
+                Cooldown.setCooldown(uuid, component.getLeftAbility().getCooldown());
                 component.getLeftAbility().use(player);
             }
         }
@@ -67,7 +67,7 @@ public class ItemInteractListener implements org.bukkit.event.Listener {
                     player.swingOffHand();
                 }
 
-                Cooldown.setCooldown(uuid, component.getRightAbility().time());
+                Cooldown.setCooldown(uuid, component.getRightAbility().getCooldown());
                 component.getRightAbility().use(player);
             }
         }
@@ -100,14 +100,12 @@ public class ItemInteractListener implements org.bukkit.event.Listener {
         if (Cooldown.isOnCooldown(uuid))
             return;
 
-        if (item instanceof LeftClickComponent component) {
-            Cooldown.setCooldown(uuid, component.getLeftAbility().time());
-            component.getLeftAbility().use(player);
-        }
-
         if (item instanceof AttackComponent component) {
-            Cooldown.setCooldown(uuid, component.getAttackAbility().time());
+            Cooldown.setCooldown(uuid, component.getAttackAbility().getCooldown());
             component.getAttackAbility().use(player);
+        } else if (item instanceof LeftClickComponent component) {
+            Cooldown.setCooldown(uuid, component.getLeftAbility().getCooldown());
+            component.getLeftAbility().use(player);
         }
     }
 }
