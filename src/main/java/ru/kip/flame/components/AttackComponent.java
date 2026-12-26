@@ -1,7 +1,7 @@
 package ru.kip.flame.components;
 
-import ru.kip.flame.ability.Ability;
+import ru.kip.flame.ability.AttackAbility;
 
 public interface AttackComponent {
-    Ability getAttackAbility();
+    AttackAbility getAttackAbility();
 }

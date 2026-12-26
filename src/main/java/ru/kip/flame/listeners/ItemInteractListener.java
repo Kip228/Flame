@@ -102,7 +102,7 @@ public class ItemInteractListener implements org.bukkit.event.Listener {
 
         if (item instanceof AttackComponent component) {
             Cooldown.setCooldown(uuid, component.getAttackAbility().getCooldown());
-            component.getAttackAbility().use(player);
+            component.getAttackAbility().use(player, event.getEntity());
         } else if (item instanceof LeftClickComponent component) {
             Cooldown.setCooldown(uuid, component.getLeftAbility().getCooldown());
             component.getLeftAbility().use(player);

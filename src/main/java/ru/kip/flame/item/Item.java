@@ -1,5 +1,7 @@
 package ru.kip.flame.item;
 
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.DeathProtection;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
@@ -15,12 +17,14 @@ public abstract class Item {
     private final Component name;
     private final List<Component> lore;
     private final Material material;
+    private final boolean deathProtection;
 
-    protected Item(String id, Component name, List<Component> lore, Material material) {
+    protected Item(String id, Component name, List<Component> lore, Material material, boolean deathProtection) {
         this.id = id;
         this.name = name;
         this.lore = List.copyOf(lore);
         this.material = material;
+        this.deathProtection = deathProtection;
     }
 
     public String getId() {
@@ -53,6 +57,11 @@ public abstract class Item {
         meta.setMaxStackSize(1);
 
         itemStack.setItemMeta(meta);
+
+        if (this.deathProtection) {
+            itemStack.setData(DataComponentTypes.DEATH_PROTECTION, DeathProtection.deathProtection().build());
+        }
+
 
         return itemStack;
     }
