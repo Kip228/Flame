@@ -15,13 +15,15 @@ import java.util.List;
 public abstract class Item {
 
     private final String id;
+    private final String modelId;
     private final Component name;
     private final List<Component> lore;
     private final Material material;
     private final boolean deathProtection;
 
-    protected Item(String id, Component name, List<Component> lore, Material material, boolean deathProtection) {
+    protected Item(String id, String modelId, Component name, List<Component> lore, Material material, boolean deathProtection) {
         this.id = id;
+        this.modelId = modelId;
         this.name = name;
         this.lore = List.copyOf(lore);
         this.material = material;
@@ -31,6 +33,8 @@ public abstract class Item {
     public String getId() {
         return this.id;
     }
+
+    public String getModelId() { return this.modelId; }
 
     public Component getName() {
         return this.name;
@@ -56,7 +60,7 @@ public abstract class Item {
                 getId()
         );
         meta.setMaxStackSize(1);
-        meta.setItemModel(new NamespacedKey("flame", getId()));
+        meta.setItemModel(new NamespacedKey("flame", getModelId()));
 
         itemStack.setItemMeta(meta);
 

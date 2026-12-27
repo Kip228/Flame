@@ -21,6 +21,7 @@ public class FireBookFirst extends Item implements
     public FireBookFirst() {
         super(
                 "fire_book_first",
+                "fire_book",
                 MiniMessage.miniMessage().deserialize("<gold>Fire Book I"),
                 List.of(
                         MiniMessage.miniMessage().deserialize("<grey>~ Fire charge ~"),
