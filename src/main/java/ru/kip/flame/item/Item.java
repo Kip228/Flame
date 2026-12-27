@@ -4,6 +4,7 @@ import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.DeathProtection;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
@@ -55,13 +56,13 @@ public abstract class Item {
                 getId()
         );
         meta.setMaxStackSize(1);
+        meta.setItemModel(new NamespacedKey("flame", getId()));
 
         itemStack.setItemMeta(meta);
 
         if (this.deathProtection) {
             itemStack.setData(DataComponentTypes.DEATH_PROTECTION, DeathProtection.deathProtection().build());
         }
-
 
         return itemStack;
     }
