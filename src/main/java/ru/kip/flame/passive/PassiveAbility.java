@@ -12,7 +12,7 @@ public abstract class PassiveAbility {
 
     protected PassiveAbility(Component name, List<Component> lore, PassiveMode mode) {
         this.name = name;
-        this.lore = lore;
+        this.lore = List.copyOf(lore);
         this.mode = mode;
     }
 

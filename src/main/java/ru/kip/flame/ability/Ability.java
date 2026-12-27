@@ -7,11 +7,11 @@ import java.util.List;
 public abstract class Ability {
     private final Component name;
     private final List<Component> lore;
-    private final Long cooldown;
+    private final long cooldown;
 
-    protected Ability(Component name, List<Component> lore, Long time) {
+    protected Ability(Component name, List<Component> lore, long time) {
         this.name = name;
-        this.lore = lore;
+        this.lore = List.copyOf(lore);
         this.cooldown = time;
     }
 
