@@ -1,6 +1,7 @@
 package ru.kip.flame.items;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
@@ -18,21 +19,14 @@ import java.util.List;
 public class FireBookFirst extends Item implements
         RightClickComponent,
         CraftComponent {
+
     public FireBookFirst() {
+        MiniMessage mm = MiniMessage.miniMessage();
         super(
                 "fire_book_first",
                 "fire_book",
-                MiniMessage.miniMessage().deserialize("<gold>Fire Book I"),
-                List.of(
-                        MiniMessage.miniMessage().deserialize("<grey>~ Fire charge ~"),
-                        MiniMessage.miniMessage().deserialize("<dark_grey>Launches a fiery spark on right-click"),
-                        MiniMessage.miniMessage().deserialize("<dark_grey>Ignites the target on hit"),
-                        Component.empty(),
-                        MiniMessage.miniMessage().deserialize("<dark_grey>Damage: 2 hp"),
-                        MiniMessage.miniMessage().deserialize("<dark_grey>Distance: 4 blocks"),
-                        MiniMessage.miniMessage().deserialize("<dark_grey>Cooldown: 5 s"),
-                        MiniMessage.miniMessage().deserialize("<dark_grey>Fire duration: 2 s")
-                ),
+                mm.deserialize("<!italic><gold>Fire Book I"),
+                List.of(new FireChargeFirst().getName()),
                 Material.BOOK,
                 false
         );

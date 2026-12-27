@@ -1,5 +1,7 @@
 package ru.kip.flame.abilities;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -11,10 +13,27 @@ import org.bukkit.util.Vector;
 import ru.kip.flame.Flame;
 import ru.kip.flame.ability.Ability;
 
+import java.util.List;
+
 public class FireChargeFirst extends Ability {
 
     public FireChargeFirst() {
-        super(5000L);
+        MiniMessage mm = MiniMessage.miniMessage();
+
+        super(
+                mm.deserialize("<!italic><grey>~ Fire charge I ~"),
+                List.of(
+                        mm.deserialize("<!italic><dark_grey>Launches a fiery spark on right-click"),
+                        mm.deserialize("<!italic><dark_grey>Ignites the target on hit"),
+                        Component.empty(),
+                        mm.deserialize("<!italic><dark_grey>Damage: 2 hp"),
+                        mm.deserialize("<!italic><dark_grey>Distance: 4 blocks"),
+                        mm.deserialize("<!italic><dark_grey>Cooldown: 5 s"),
+                        mm.deserialize("<!italic><dark_grey>Fire duration: 2 s"),
+                        Component.empty()
+                ),
+                5000L
+        );
     }
 
     @Override
@@ -40,7 +59,7 @@ public class FireChargeFirst extends Ability {
                 currentLocation.getWorld().spawnParticle(
                         Particle.FLAME,
                         currentLocation,
-                        2,
+                        1,
                         0.2, 0.2, 0.2,
                         0
                         );
