@@ -25,4 +25,8 @@ public class Cooldown {
 
         return System.currentTimeMillis() < endTime;
     }
+
+    public static void removeCooldown(UUID uuid) {
+        cooldowns.remove(uuid);
+    }
 }

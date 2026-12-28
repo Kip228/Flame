@@ -47,7 +47,7 @@ public class PassiveHolder {
     }
 
     private static void check(Player player, ItemStack itemStack, PassiveMode mode) {
-        if (itemStack == null)
+        if (itemStack == null || itemStack.getType().isAir())
             return;
 
         String id = Util.getId(itemStack);
