@@ -3,6 +3,7 @@ package ru.kip.flame;
 import org.bukkit.plugin.java.JavaPlugin;
 import ru.kip.flame.item.Registry;
 import ru.kip.flame.items.FireBookFirst;
+import ru.kip.flame.items.FireBookFourth;
 import ru.kip.flame.items.FireBookSecond;
 import ru.kip.flame.items.FireBookThird;
 import ru.kip.flame.listeners.*;
@@ -26,6 +27,7 @@ public final class Flame extends JavaPlugin{
         Registry.reg(new FireBookFirst());
         Registry.reg(new FireBookSecond());
         Registry.reg(new FireBookThird());
+        Registry.reg(new FireBookFourth());
 
         PassiveHolder.runPassive();
     }
