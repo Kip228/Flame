@@ -38,9 +38,9 @@ public class FireBookFourth extends Item implements
     public FireBookFourth(FireCharge ability) {
         MiniMessage mm = MiniMessage.miniMessage();
         super(
-                "fire_book_third",
+                "fire_book_fourth",
                 "fire_book",
-                mm.deserialize("<!italic><gold>Fire Book III"),
+                mm.deserialize("<!italic><gold>Fire Book IV"),
                 List.of(ability.getName()),
                 Material.BOOK,
                 false
